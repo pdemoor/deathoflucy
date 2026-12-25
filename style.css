@@ -243,11 +243,6 @@ video {
   text-decoration: none;
 }
 a.button:hover { background: var(--cream); border-color: var(--cream); }
-.button.soon {
-  background: none;
-  color: var(--gold);
-  cursor: default;
-}
 
 footer {
   margin: 6rem 1.25rem 0;

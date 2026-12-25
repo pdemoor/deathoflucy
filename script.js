@@ -1,15 +1,8 @@
-// Paste the Kindle store link between the quotes to show "Buy on Kindle".
-// Leave it empty to show "Coming soon".
-const KINDLE_URL = "";
+// Kindle store link for the "Buy on Kindle" button.
+// The same link is in index.html, for browsers without JavaScript.
+const KINDLE_URL = "https://amzn.asia/d/0i9VLmMo";
 
-if (KINDLE_URL) {
-  const link = document.createElement("a");
-  link.id = "kindle";
-  link.className = "button";
-  link.href = KINDLE_URL;
-  link.textContent = "Buy on Kindle";
-  document.getElementById("kindle").replaceWith(link);
-}
+document.getElementById("kindle").href = KINDLE_URL;
 
 const video = document.getElementById("video");
 const chapters = [...document.querySelectorAll("[data-time]")];

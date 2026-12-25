@@ -4,9 +4,7 @@ One-page site for the book by Peter DeMoor, at https://www.deathoflucy.com. Plai
 
 ## Kindle link
 
-`KINDLE_URL` is the first constant in `script.js`.
-- Empty (`""`): the page shows "Coming soon", which is not clickable.
-- Set to the store URL: the page shows a "Buy on Kindle" link.
+`KINDLE_URL` is the first constant in `script.js` and sets the "Buy on Kindle" link. To change it, also update the `href` of `#kindle` in `index.html`, which is the fallback without JavaScript.
 
 ## Style
 
