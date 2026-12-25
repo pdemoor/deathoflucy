@@ -1,0 +1,287 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/playfair-display-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/playfair-display-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;
+  --cream: #fef1d7;
+  --gold: #fdbf30;
+  /* Map accent: lines and markers only, too dark for text on black. */
+  --trail: #9e2a24;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--black);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--cream);
+  font: 400 1.125rem/1.5 "Playfair Display", Georgia, serif;
+}
+
+h1, h2, p, ol { margin: 0; }
+img, video { display: block; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.skip {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--black);
+}
+.skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Wide-spaced capitals. The indent balances the space after the last letter. */
+.death-of, .author, h2, .down, .button {
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  text-indent: var(--track);
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2.5rem 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+h1 { font-weight: 700; }
+h1 span { display: block; }
+.death-of {
+  --track: 0.16em;
+  font-size: clamp(1.625rem, min(8vw, 6vh), 3.75rem);
+  line-height: 1;
+}
+.lucy {
+  margin-top: 0.02em;
+  font-size: clamp(6rem, min(32vw, 27vh), 19rem);
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+.tagline {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, min(5.8vw, 4vh), 2.25rem);
+  font-style: italic;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+}
+.symbol {
+  width: auto;
+  height: clamp(13rem, 36vh, 26rem);
+  margin: auto 0;
+}
+.author {
+  --track: 0.2em;
+  font-size: clamp(1.125rem, min(5vw, 3vh), 1.625rem);
+  font-weight: 700;
+}
+.down {
+  --track: 0.14em;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  color: var(--gold);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.down::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: clamp(1.5rem, 5vh, 3rem);
+  margin: 0.75rem auto 0;
+  background: var(--gold);
+}
+.down:hover { color: var(--cream); }
+
+/* Sections */
+section { padding: 6rem 1.25rem 0; }
+#journey { padding-top: 4rem; }
+h2 {
+  --track: 0.18em;
+  font-size: clamp(1.375rem, 6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  margin: 1.25rem auto 0;
+  background: var(--gold);
+}
+
+/* Video: always 9:16, never taller than 85% of the screen */
+video {
+  width: min(100%, 85vh * 9 / 16);
+  width: min(100%, 85svh * 9 / 16);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 2.5rem auto 0;
+  background: var(--black);
+}
+
+/* Timeline */
+.note {
+  max-width: 32rem;
+  margin: 1.5rem auto 0;
+  font-style: italic;
+  text-align: center;
+}
+.chapters {
+  position: relative;
+  width: fit-content;
+  margin: 3rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+.chapters::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: 3.25rem;
+  left: 0.5rem;
+  width: 3px;
+  background: var(--trail);
+}
+.chapters a {
+  position: relative;
+  display: block;
+  padding: 0.875rem 0.5rem 0.875rem 2.75rem;
+  text-decoration: none;
+}
+.chapters a::before {
+  content: "";
+  position: absolute;
+  top: 1.375rem;
+  left: 0.5rem;
+  width: 17px;
+  height: 17px;
+  margin-left: -7px;
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+  background: var(--trail);
+}
+.chapters a:focus-visible { outline-offset: 0; }
+.chapter-title, .chapter-years { display: block; }
+.chapter-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.chapter-years { color: var(--gold); }
+.chapters a:hover .chapter-title,
+.chapters a[aria-current] .chapter-title {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.chapters a[aria-current]::before { background: var(--gold); }
+
+/* Book */
+.book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+.cover {
+  width: min(100%, 20rem);
+  height: auto;
+  border: 1px solid var(--gold);
+}
+.buy { text-align: center; }
+.format { font-size: 1.5rem; }
+.button {
+  --track: 0.14em;
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.875rem 1.75rem;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+  text-decoration: none;
+}
+a.button:hover { background: var(--cream); border-color: var(--cream); }
+.button.soon {
+  background: none;
+  color: var(--gold);
+  cursor: default;
+}
+
+footer {
+  margin: 6rem 1.25rem 0;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--gold);
+  font-size: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  section { padding-top: 9rem; }
+  #journey { padding-top: 6rem; }
+
+  .chapters { width: 40rem; }
+  .chapters::before { bottom: 2rem; left: calc(50% - 1.5px); }
+  .chapters a {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    align-items: baseline;
+    padding: 1rem 0;
+  }
+  .chapters a::before { left: calc(50% - 8.5px); margin-left: 0; }
+  .chapter-title { grid-column: 2; grid-row: 1; }
+  .chapter-years { grid-column: 1; grid-row: 1; text-align: right; }
+
+  .book { flex-direction: row; justify-content: center; gap: 5rem; }
+  .cover { width: 24rem; }
+  .buy { text-align: left; }
+  .format { font-size: 2rem; }
+
+  footer { margin-top: 9rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
