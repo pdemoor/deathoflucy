@@ -1,6 +1,6 @@
 # Death of Lucy
 
-One-page site for the book by Peter DeMoor, at https://deathoflucy.com. Plain HTML, CSS and JS with no build step. Vercel deploys it from `main`.
+One-page site for the book by Peter DeMoor, at https://www.deathoflucy.com. Plain HTML, CSS and JS with no build step. Vercel deploys it from `main`.
 
 ## Kindle link
 
